@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>thank.you — tiny notes, big sparks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,800;0,1000;1,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --g1:#2BE05A; --g2:#00E8FF; --deep:#0B8F55; --white:#ffffff;
+    --sun:#FFE81A; --ink:#123326;
+    --spring:cubic-bezier(.34,1.56,.64,1);
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Nunito',sans-serif;color:var(--white);
+    background:linear-gradient(118deg,var(--g1) 0%,#0FEA9E 45%,var(--g2) 100%) fixed;
+    overflow-x:hidden;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--sun);color:var(--ink)}
+
+  /* floating hands */
+  .hands{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .hands svg{position:absolute;opacity:.13;fill:#ffffff;animation:bob 9s var(--ease) infinite alternate}
+  .hands svg:nth-child(1){width:22vmin;left:6%;top:12%;animation-delay:-2s}
+  .hands svg:nth-child(2){width:30vmin;right:4%;top:6%;animation-delay:-5s}
+  .hands svg:nth-child(3){width:18vmin;left:14%;bottom:8%;animation-delay:-7s}
+  .hands svg:nth-child(4){width:26vmin;right:12%;bottom:-4%;animation-delay:-3.5s}
+  @keyframes bob{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-3.5vmin) rotate(2deg)}}
+
+  main{position:relative;z-index:1}
+
+  /* hero */
+  .hero{min-height:92svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:80px 22px 40px}
+  .logo{
+    font-weight:1000;font-size:clamp(3rem,11vw,7.2rem);line-height:1;letter-spacing:-.03em;
+    display:inline-flex;align-items:baseline;flex-wrap:wrap;justify-content:center;
+    animation:pop 1.1s var(--spring) .15s backwards;
+  }
+  .logo .thank{color:var(--white)}
+  .logo .you{
+    position:relative;color:var(--sun);font-weight:800;
+    -webkit-text-stroke:3px var(--ink);paint-order:stroke fill;
+  }
+  .logo .spark{
+    position:absolute;top:-.32em;right:-.55em;font-size:.42em;color:var(--sun);
+    -webkit-text-stroke:2px var(--ink);
+    animation:twinkle 2.6s var(--ease) infinite;
+    display:inline-block;
+  }
+  @keyframes twinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.35) rotate(18deg)}}
+  @keyframes pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
+  .hero p{
+    margin-top:22px;font-size:clamp(1.05rem,2.6vw,1.4rem);font-weight:600;color:#eafff4;
+    max-width:38ch;animation:pop 1.1s var(--spring) .35s backwards;
+  }
+  .hero .cta{
+    margin-top:36px;display:inline-block;background:var(--white);color:var(--deep);
+    font-weight:1000;font-size:1.05rem;padding:17px 42px;border-radius:999px;text-decoration:none;
+    box-shadow:0 14px 34px -10px rgba(9,80,60,.45);
+    transition:transform .6s var(--spring), box-shadow .6s var(--spring);
+    animation:pop 1.1s var(--spring) .5s backwards;
+  }
+  .hero .cta:hover{transform:translateY(-4px) scale(1.05);box-shadow:0 22px 44px -12px rgba(9,80,60,.5)}
+  .hero .cta:active{transform:scale(.95)}
+
+  /* pills */
+  .pills{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;padding:10px 22px 70px}
+  .pill{
+    background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.55);
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    border-radius:999px;padding:12px 24px;font-weight:800;font-size:.95rem;color:var(--white);
+    transition:transform .55s var(--spring), background .55s var(--ease);
+  }
+  .pill:hover{transform:translateY(-4px) rotate(-1.5deg);background:rgba(255,255,255,.28)}
+
+  /* demo */
+  .demo{padding:clamp(50px,8vw,100px) 22px;display:flex;justify-content:center}
+  .demo-card{
+    width:min(560px,100%);background:var(--white);color:var(--ink);border-radius:28px;
+    padding:clamp(28px,5vw,44px);box-shadow:0 30px 70px -24px rgba(9,80,60,.5);
+    position:relative;overflow:hidden;
+  }
+  .demo-card h2{font-weight:1000;font-size:clamp(1.5rem,4vw,2rem);letter-spacing:-.02em}
+  .demo-card p.d{margin-top:8px;color:#4e7a63;font-weight:600;font-size:.98rem}
+  .demo-row{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap}
+  .demo-row input{
+    flex:1;min-width:200px;font:inherit;font-weight:700;color:var(--ink);
+    border:3px solid #CFEFE0;border-radius:16px;padding:14px 18px;outline:none;
+    transition:border-color .4s var(--ease), transform .4s var(--spring);
+  }
+  .demo-row input:focus{border-color:var(--g1);transform:scale(1.015)}
+  .demo-row button{
+    font:inherit;font-weight:1000;border:none;cursor:pointer;border-radius:16px;
+    padding:14px 28px;background:linear-gradient(118deg,var(--g1),var(--g2));color:var(--white);
+    box-shadow:0 10px 24px -8px rgba(9,80,60,.4);
+    transition:transform .5s var(--spring), box-shadow .5s var(--spring), filter .3s;
+  }
+  .demo-row button:hover{transform:translateY(-3px) scale(1.04)}
+  .demo-row button:active{transform:scale(.93)}
+  .note-out{
+    margin-top:22px;min-height:64px;border-radius:18px;background:#F2FBF6;
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    padding:16px 20px;font-weight:800;font-size:1.05rem;color:var(--deep);
+    transition:transform .6s var(--spring), opacity .6s var(--ease);
+  }
+  .note-out.zap{animation:zap .8s var(--spring)}
+  @keyframes zap{0%{transform:scale(.85);opacity:0}100%{transform:scale(1);opacity:1}}
+  .burst{position:absolute;pointer-events:none;font-size:1.3rem;animation:fly 1.1s var(--ease) forwards}
+  @keyframes fly{
+    from{transform:translate(0,0) scale(1);opacity:1}
+    to{transform:translate(var(--dx),var(--dy)) scale(.3) rotate(120deg);opacity:0}
+  }
+
+  /* wall */
+  .wall{padding:clamp(40px,7vw,90px) 22px clamp(80px,10vw,120px);max-width:1080px;margin:0 auto}
+  .wall h2{
+    text-align:center;font-weight:1000;font-size:clamp(1.8rem,5vw,2.8rem);letter-spacing:-.02em;
+    color:var(--white);text-shadow:0 3px 0 rgba(9,80,60,.18);
+  }
+  .wall .sub{text-align:center;margin-top:10px;color:#eafff4;font-weight:600}
+  .cards{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.6vw,26px)}
+  @media(max-width:860px){.cards{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.cards{grid-template-columns:1fr}}
+  .note{
+    background:var(--white);color:var(--ink);border-radius:22px;padding:26px 24px;
+    font-weight:700;line-height:1.6;font-size:.97rem;
+    box-shadow:0 18px 40px -18px rgba(9,80,60,.45);
+    transition:transform .6s var(--spring), box-shadow .6s var(--spring);
+  }
+  .note:nth-child(odd){transform:rotate(-1.2deg)}
+  .note:nth-child(even){transform:rotate(1.1deg)}
+  .note:hover{transform:rotate(0) translateY(-6px) scale(1.02);box-shadow:0 26px 54px -20px rgba(9,80,60,.55)}
+  .note .to{font-size:.72rem;font-weight:1000;letter-spacing:.18em;text-transform:uppercase;color:#59a37f;margin-bottom:8px}
+  .note .sp{color:#D9B900}
+
+  footer{
+    position:relative;z-index:1;text-align:center;padding:34px 22px 44px;
+    color:#eafff4;font-weight:700;font-size:.92rem;
+  }
+  footer .mini{font-weight:1000;font-size:1.15rem;display:block;margin-bottom:8px}
+  footer .mini em{font-style:normal;color:var(--sun);-webkit-text-stroke:1.5px var(--ink);paint-order:stroke fill}
+
+  .rv{opacity:0;transform:translateY(30px) scale(.97);transition:opacity .9s var(--ease),transform .9s var(--spring)}
+  .rv.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .rv{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="hands" aria-hidden="true">
+  <svg viewBox="0 0 100 140"><path d="M30 140V70c0-6 8-6 8 0v-26c0-7 9-7 9 0V38c0-7 9-7 9 0v8c0-7 9-7 9 0v34c0 4 6 5 8 1l6-12c3-6 11-3 9 4l-10 32c-4 13-10 21-10 35z"/></svg>
+  <svg viewBox="0 0 100 140"><path d="M30 140V70c0-6 8-6 8 0v-26c0-7 9-7 9 0V38c0-7 9-7 9 0v8c0-7 9-7 9 0v34c0 4 6 5 8 1l6-12c3-6 11-3 9 4l-10 32c-4 13-10 21-10 35z"/></svg>
+  <svg viewBox="0 0 100 140"><path d="M30 140V70c0-6 8-6 8 0v-26c0-7 9-7 9 0V38c0-7 9-7 9 0v8c0-7 9-7 9 0v34c0 4 6 5 8 1l6-12c3-6 11-3 9 4l-10 32c-4 13-10 21-10 35z"/></svg>
+  <svg viewBox="0 0 100 140"><path d="M30 140V70c0-6 8-6 8 0v-26c0-7 9-7 9 0V38c0-7 9-7 9 0v8c0-7 9-7 9 0v34c0 4 6 5 8 1l6-12c3-6 11-3 9 4l-10 32c-4 13-10 21-10 35z"/></svg>
+</div>
+
+<main>
+  <header class="hero">
+    <h1 class="logo"><span class="thank">thank.</span><span class="you">you<span class="spark">✦</span></span></h1>
+    <p>Tiny notes, big sparks. Send a two-line thank-you that lands like confetti.</p>
+    <a class="cta" href="#demo">Spark one now</a>
+  </header>
+
+  <div class="pills">
+    <div class="pill rv">✦ two lines max</div>
+    <div class="pill rv">✦ zero awkwardness</div>
+    <div class="pill rv">✦ delivered with sparkles</div>
+  </div>
+
+  <section class="demo" id="demo">
+    <div class="demo-card rv">
+      <h2>Try a spark</h2>
+      <p class="d">Type a name. We'll draft the thank-you. Sparkles included, free of charge.</p>
+      <div class="demo-row">
+        <input id="who" type="text" maxlength="24" placeholder="Who are you thanking?" aria-label="Name to thank">
+        <button id="send" type="button">Send ✦</button>
+      </div>
+      <div class="note-out" id="out">Your note will land here…</div>
+    </div>
+  </section>
+
+  <section class="wall">
+    <h2 class="rv">The gratitude wall</h2>
+    <p class="sub rv">Real sparks, sent by people who almost forgot to say it.</p>
+    <div class="cards">
+      <div class="note rv"><div class="to">to · Amara</div>Thank you for holding the elevator and my entire morning together. <span class="sp">✦</span></div>
+      <div class="note rv"><div class="to">to · Dev team</div>You shipped it at 4:59 on a Friday. Legends, all of you. <span class="sp">✦</span></div>
+      <div class="note rv"><div class="to">to · Mum</div>The soup recipe worked. The flat smells like home now. <span class="sp">✦</span></div>
+      <div class="note rv"><div class="to">to · Jonas</div>Thanks for laughing at the joke nobody else heard. <span class="sp">✦</span></div>
+      <div class="note rv"><div class="to">to · Coach P</div>Lorem ipsum gratitudine — you know exactly what you did. <span class="sp">✦</span></div>
+      <div class="note rv"><div class="to">to · The barista</div>Double shot, single wink, perfect Tuesday. <span class="sp">✦</span></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span class="mini">thank.<em>you</em> ✦</span>
+  © 2026 Muhammad Hamza Khan
+</footer>
+
+<script>
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold:.15 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  const lines = [
+    n => `Dear ${n}, thank you for being the plot twist this week needed. ✦`,
+    n => `${n}, the world runs on people like you. Mostly on you, honestly. ✦`,
+    n => `Thank you, ${n} — ten out of ten, would be grateful again. ✦`,
+    n => `${n}, this note is small but the gratitude is load-bearing. ✦`
+  ];
+  let li = 0;
+  const out = document.getElementById('out');
+  const card = document.querySelector('.demo-card');
+  document.getElementById('send').addEventListener('click', () => {
+    const n = (document.getElementById('who').value.trim() || 'friend');
+    out.textContent = lines[li++ % lines.length](n);
+    out.classList.remove('zap'); void out.offsetWidth; out.classList.add('zap');
+    for (let i = 0; i < 10; i++){
+      const s = document.createElement('span');
+      s.className = 'burst'; s.textContent = '✦';
+      s.style.color = i % 3 ? '#FFE81A' : '#2BE05A';
+      s.style.left = (30 + Math.random()*40) + '%';
+      s.style.top = '55%';
+      s.style.setProperty('--dx', (Math.random()*260-130) + 'px');
+      s.style.setProperty('--dy', (-60 - Math.random()*160) + 'px');
+      card.appendChild(s);
+      setTimeout(() => s.remove(), 1200);
+    }
+  });
+</script>
+</body>
+</html>
